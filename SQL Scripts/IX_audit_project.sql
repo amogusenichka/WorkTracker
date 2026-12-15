@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  Index [IX_audit_project]    Дата создания скрипта: 12.12.2026 19:41:14 ******/ 
+/****** Об'єкт:  Index [IX_audit_project]    Дата створення скрипту: 12.12.2026 19:41:14 ******/ 
 CREATE NONCLUSTERED INDEX [IX_audit_project] ON [dbo].[project_audit]
 (
 	[project_id] ASC,

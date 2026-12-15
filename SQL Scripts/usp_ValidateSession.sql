@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  StoredProcedure [dbo].[usp_ValidateSession]    Дата создания скрипта: 12.12.2026 16:23:21 ******/ 
+/****** Об'єкт:  StoredProcedure [dbo].[usp_ValidateSession]    Дата створення скрипту: 12.12.2026 16:23:21 ******/ 
 SET ANSI_NULLS ON
 GO
 

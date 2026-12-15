@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  Index [IX_wi_parent]    Дата создания скрипта: 12.12.2026 19:43:31 ******/ 
+/****** Об'єкт:  Index [IX_wi_parent]    Дата створення скрипту: 12.12.2026 19:43:31 ******/ 
 CREATE NONCLUSTERED INDEX [IX_wi_parent] ON [dbo].[work_items]
 (
 	[parent_id] ASC

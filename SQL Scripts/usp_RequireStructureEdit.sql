@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  StoredProcedure [dbo].[usp_RequireStructureEdit]    Дата создания скрипта: 12.12.2026 16:22:56 ******/ 
+/****** Об'єкт:  StoredProcedure [dbo].[usp_RequireStructureEdit]    Дата створення скрипту: 12.12.2026 16:22:56 ******/ 
 SET ANSI_NULLS ON
 GO
 

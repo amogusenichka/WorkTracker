@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  StoredProcedure [dbo].[usp_Logout]    Дата создания скрипта: 12.12.2026 16:22:13 ******/ 
+/****** Об'єкт:  StoredProcedure [dbo].[usp_Logout]    Дата створення скрипту: 12.12.2026 16:22:13 ******/ 
 SET ANSI_NULLS ON
 GO
 

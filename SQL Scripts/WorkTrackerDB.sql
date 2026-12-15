@@ -1,11 +1,12 @@
 USE [master]
 GO
 
-/****** Объект:  Database [WorkTracker]    Дата создания скрипта: 12.12.2026 16:15:16 ******/ 
+/****** Об'єкт:  Database [WorkTracker]    Дата створення скрипту: 12.12.2026 16:15:16 ******/ 
 CREATE DATABASE [WorkTracker]
  CONTAINMENT = NONE
  ON  PRIMARY 
 ( NAME = N'WorkTracker', FILENAME = N'C:\Users\User\CourseProject\WorkTracker.mdf' , SIZE = 8192KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+/****** Можна ігнорувати FILENAME або змінити його на іншу директорію. Тут зображено лише розташування мого проєкту. ******/
  LOG ON 
 ( NAME = N'WorkTracker_log', FILENAME = N'C:\Users\User\CourseProject\WorkTracker_log.ldf' , SIZE = 8192KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
  WITH CATALOG_COLLATION = DATABASE_DEFAULT

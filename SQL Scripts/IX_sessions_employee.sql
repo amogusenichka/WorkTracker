@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  Index [IX_sessions_employee]    Дата создания скрипта: 12.12.2026 19:35:51 ******/ 
+/****** Об'єкт:  Index [IX_sessions_employee]   Дата створення скрипту: 12.12.2026 19:35:51 ******/ 
 CREATE NONCLUSTERED INDEX [IX_sessions_employee] ON [dbo].[sessions]
 (
 	[employee_id] ASC,

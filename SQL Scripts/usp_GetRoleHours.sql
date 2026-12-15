@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  StoredProcedure [dbo].[usp_GetRoleHours]    Дата создания скрипта: 12.12.2026 19:16:21 ******/ 
+/****** Об'єкт:  StoredProcedure [dbo].[usp_GetRoleHours]    Дата створення скрипту: 12.12.2026 19:16:21 ******/ 
 SET ANSI_NULLS ON
 GO
 

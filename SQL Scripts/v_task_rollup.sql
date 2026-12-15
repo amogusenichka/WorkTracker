@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  View [dbo].[v_task_rollup]    Дата создания скрипта: 12.12.2026 16:18:04 ******/ 
+/****** Об'єкт:  View [dbo].[v_task_rollup]    Дата створення скрипту: 12.12.2026 16:18:04 ******/ 
 SET ANSI_NULLS ON
 GO
 

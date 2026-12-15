@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  Table [dbo].[access_roles]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[access_roles]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -28,7 +28,7 @@ UNIQUE NONCLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[business_roles]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'кт:  Table [dbo].[business_roles]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -54,7 +54,7 @@ UNIQUE NONCLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[calendar_days]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[calendar_days]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -72,7 +72,7 @@ PRIMARY KEY CLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[employees]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[employees]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -99,7 +99,7 @@ UNIQUE NONCLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[project_audit]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[project_audit]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -120,7 +120,7 @@ PRIMARY KEY CLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[project_employee]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[project_employee]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -138,7 +138,7 @@ CREATE TABLE [dbo].[project_employee](
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[projects]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[projects]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -162,7 +162,7 @@ PRIMARY KEY CLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[sessions]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[sessions]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -190,7 +190,7 @@ UNIQUE NONCLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[statuses]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[statuses]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -211,7 +211,7 @@ UNIQUE NONCLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[work_item_history]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[work_item_history]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 
@@ -232,7 +232,7 @@ PRIMARY KEY CLUSTERED
 ) ON [PRIMARY]
 GO
 
-/****** Объект:  Table [dbo].[work_items]    Дата создания скрипта: 12.12.2026 16:17:31 ******/ 
+/****** Об'єкт:  Table [dbo].[work_items]    Дата створення скрипту: 12.12.2026 16:17:31 ******/ 
 SET ANSI_NULLS ON
 GO
 

@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  StoredProcedure [dbo].[usp_SetWorkItemStatus]    Дата создания скрипта: 12.12.2026 19:14:13 ******/ 
+/****** Об'єкт:  StoredProcedure [dbo].[usp_SetWorkItemStatus]    Дата створення скрипту: 12.12.2026 19:14:13 ******/ 
 SET ANSI_NULLS ON
 GO
 

@@ -1,7 +1,7 @@
 USE [WorkTracker]
 GO
 
-/****** Объект:  StoredProcedure [dbo].[usp_SetProjectSecure]    Дата создания скрипта: 12.12.2026 16:23:07 ******/ 
+/****** Об'єкт:  StoredProcedure [dbo].[usp_SetProjectSecure]    Дата створення скрипту: 12.12.2026 16:23:07 ******/ 
 SET ANSI_NULLS ON
 GO
 

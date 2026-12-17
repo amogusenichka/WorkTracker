@@ -151,11 +151,13 @@ CREATE TABLE [dbo].[projects](
 	[is_secure] [bit] NOT NULL,
 	[is_linear] [bit] NOT NULL,
 	[is_dynamic_date] [bit] NOT NULL,
-	[is limited] [bit] NOT NULL,
+	[is_limited] [bit] NOT NULL,
 	[project_start] [date] NULL,
 	[project_end] [date] NULL,
 	[created_by] [int] NOT NULL,
 	[created_at] [datetime2](0) NOT NULL,
+	[max_tasks] [tinyint] NULL,
+	[max_subtasks] [tinyint] NULL
 PRIMARY KEY CLUSTERED 
 (
 	[project_id] ASC

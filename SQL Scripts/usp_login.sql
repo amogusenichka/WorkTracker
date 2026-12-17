@@ -36,7 +36,7 @@ values (HASHBYTES('SHA2_256', @token), @emp, @expires,
 isnull (@client_host, HOST_NAME()), @os_user,
 convert(varchar(48), connectionproperty('client_net_address')));
 
-select e.employee_id, e.login, ar.role_code as access_role,
+select e.employee_id, e.login, ar.role_code as access_role, ar.access_level
 br.name_uk as business_role_uk, br.name_en as business_role_en,
 @token as token, @expires as expires_at
 from dbo.employees e

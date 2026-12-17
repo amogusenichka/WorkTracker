@@ -151,6 +151,7 @@ CREATE TABLE [dbo].[projects](
 	[is_secure] [bit] NOT NULL,
 	[is_linear] [bit] NOT NULL,
 	[is_dynamic_date] [bit] NOT NULL,
+	[is limited] [bit] NOT NULL,
 	[project_start] [date] NULL,
 	[project_end] [date] NULL,
 	[created_by] [int] NOT NULL,

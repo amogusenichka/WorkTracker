@@ -30,55 +30,57 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProjectCreator));
             ProjectCreatorBaseInfo = new GroupBox();
-            ProjectCreatorEmployeeLabel = new Label();
+            ProjectCreatorProjectResponsibleInput = new ComboBox();
             ProjectCreatorProjectNameInput = new TextBox();
             ProjectCreatorProjectEmployeePointer = new Label();
             ProjectCreatorProjectNamePointer = new Label();
-            ProjectCreatorEmployeeinput = new TextBox();
             ProjectCreatorStructureInfo = new GroupBox();
             ProjectCreatorStructureLinearCheck = new CheckBox();
             ProjectCreatorStructureSecureCheck = new CheckBox();
             ProjectCreatorEmployeeInfo = new GroupBox();
+            ProjectCreatorEmployeesChosenList = new DataGridView();
+            ProjectCreatorEmployeesList = new DataGridView();
             ProjectCreatorEmployeesRemoveButton = new Button();
-            ProjectCreatorEmployeesChosenList = new ListBox();
             ProjectCreatorEmployeesAddButton = new Button();
-            ProjectCreatorEmployeesList = new ListBox();
-            ProjectCreatorEmployeesInput = new TextBox();
             ProjectCreatorEmployeesSearchPointer = new Label();
             ProjectCreatorVariablesInfo = new GroupBox();
+            ProjectCreatorVariablesSubtasksLimitInput = new NumericUpDown();
+            ProjectCreatorVariablesTasksLimitInput = new NumericUpDown();
             ProjectCreatorVariablesLimitTasksCheck = new CheckBox();
             ProjectCreatorVariablesDynamicDatesCheck = new CheckBox();
-            ProjectCreatorVariablesSubtasksLimitInput = new TextBox();
-            ProjectCreatorVariablesTasksLimitInput = new TextBox();
             ProjectCreatorCreateButton = new Button();
             ProjectCreatorVariablesLimitSubtasksPointer = new Label();
             ProjectCreatorVariablesLimitTasksPointer = new Label();
             ProjectCreatorVariablesDateTimeEnd = new DateTimePicker();
-            ProjectCreatorVariabesDateTimeStart = new DateTimePicker();
+            ProjectCreatorVariablesDateTimeStart = new DateTimePicker();
             ProjectCreatorVariablesSeparator = new Label();
             ProjectCreatorVariablesDatePointer = new Label();
+            ProjectCreatorEmployeeInput = new ComboBox();
             ProjectCreatorBaseInfo.SuspendLayout();
             ProjectCreatorStructureInfo.SuspendLayout();
             ProjectCreatorEmployeeInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorEmployeesChosenList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorEmployeesList).BeginInit();
             ProjectCreatorVariablesInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorVariablesSubtasksLimitInput).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorVariablesTasksLimitInput).BeginInit();
             SuspendLayout();
             // 
             // ProjectCreatorBaseInfo
             // 
             resources.ApplyResources(ProjectCreatorBaseInfo, "ProjectCreatorBaseInfo");
-            ProjectCreatorBaseInfo.Controls.Add(ProjectCreatorEmployeeLabel);
+            ProjectCreatorBaseInfo.Controls.Add(ProjectCreatorProjectResponsibleInput);
             ProjectCreatorBaseInfo.Controls.Add(ProjectCreatorProjectNameInput);
             ProjectCreatorBaseInfo.Controls.Add(ProjectCreatorProjectEmployeePointer);
             ProjectCreatorBaseInfo.Controls.Add(ProjectCreatorProjectNamePointer);
-            ProjectCreatorBaseInfo.Controls.Add(ProjectCreatorEmployeeinput);
             ProjectCreatorBaseInfo.Name = "ProjectCreatorBaseInfo";
             ProjectCreatorBaseInfo.TabStop = false;
             // 
-            // ProjectCreatorEmployeeLabel
+            // ProjectCreatorProjectResponsibleInput
             // 
-            resources.ApplyResources(ProjectCreatorEmployeeLabel, "ProjectCreatorEmployeeLabel");
-            ProjectCreatorEmployeeLabel.AutoEllipsis = true;
-            ProjectCreatorEmployeeLabel.Name = "ProjectCreatorEmployeeLabel";
+            resources.ApplyResources(ProjectCreatorProjectResponsibleInput, "ProjectCreatorProjectResponsibleInput");
+            ProjectCreatorProjectResponsibleInput.FormattingEnabled = true;
+            ProjectCreatorProjectResponsibleInput.Name = "ProjectCreatorProjectResponsibleInput";
             // 
             // ProjectCreatorProjectNameInput
             // 
@@ -94,11 +96,6 @@
             // 
             resources.ApplyResources(ProjectCreatorProjectNamePointer, "ProjectCreatorProjectNamePointer");
             ProjectCreatorProjectNamePointer.Name = "ProjectCreatorProjectNamePointer";
-            // 
-            // ProjectCreatorEmployeeinput
-            // 
-            resources.ApplyResources(ProjectCreatorEmployeeinput, "ProjectCreatorEmployeeinput");
-            ProjectCreatorEmployeeinput.Name = "ProjectCreatorEmployeeinput";
             // 
             // ProjectCreatorStructureInfo
             // 
@@ -123,14 +120,26 @@
             // ProjectCreatorEmployeeInfo
             // 
             resources.ApplyResources(ProjectCreatorEmployeeInfo, "ProjectCreatorEmployeeInfo");
-            ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesRemoveButton);
+            ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeeInput);
             ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesChosenList);
-            ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesAddButton);
             ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesList);
-            ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesInput);
+            ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesRemoveButton);
+            ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesAddButton);
             ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesSearchPointer);
             ProjectCreatorEmployeeInfo.Name = "ProjectCreatorEmployeeInfo";
             ProjectCreatorEmployeeInfo.TabStop = false;
+            // 
+            // ProjectCreatorEmployeesChosenList
+            // 
+            resources.ApplyResources(ProjectCreatorEmployeesChosenList, "ProjectCreatorEmployeesChosenList");
+            ProjectCreatorEmployeesChosenList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ProjectCreatorEmployeesChosenList.Name = "ProjectCreatorEmployeesChosenList";
+            // 
+            // ProjectCreatorEmployeesList
+            // 
+            resources.ApplyResources(ProjectCreatorEmployeesList, "ProjectCreatorEmployeesList");
+            ProjectCreatorEmployeesList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ProjectCreatorEmployeesList.Name = "ProjectCreatorEmployeesList";
             // 
             // ProjectCreatorEmployeesRemoveButton
             // 
@@ -138,30 +147,11 @@
             ProjectCreatorEmployeesRemoveButton.Name = "ProjectCreatorEmployeesRemoveButton";
             ProjectCreatorEmployeesRemoveButton.UseVisualStyleBackColor = true;
             // 
-            // ProjectCreatorEmployeesChosenList
-            // 
-            resources.ApplyResources(ProjectCreatorEmployeesChosenList, "ProjectCreatorEmployeesChosenList");
-            ProjectCreatorEmployeesChosenList.FormattingEnabled = true;
-            ProjectCreatorEmployeesChosenList.Name = "ProjectCreatorEmployeesChosenList";
-            ProjectCreatorEmployeesChosenList.SelectionMode = SelectionMode.MultiSimple;
-            // 
             // ProjectCreatorEmployeesAddButton
             // 
             resources.ApplyResources(ProjectCreatorEmployeesAddButton, "ProjectCreatorEmployeesAddButton");
             ProjectCreatorEmployeesAddButton.Name = "ProjectCreatorEmployeesAddButton";
             ProjectCreatorEmployeesAddButton.UseVisualStyleBackColor = true;
-            // 
-            // ProjectCreatorEmployeesList
-            // 
-            resources.ApplyResources(ProjectCreatorEmployeesList, "ProjectCreatorEmployeesList");
-            ProjectCreatorEmployeesList.FormattingEnabled = true;
-            ProjectCreatorEmployeesList.Name = "ProjectCreatorEmployeesList";
-            ProjectCreatorEmployeesList.SelectionMode = SelectionMode.MultiSimple;
-            // 
-            // ProjectCreatorEmployeesInput
-            // 
-            resources.ApplyResources(ProjectCreatorEmployeesInput, "ProjectCreatorEmployeesInput");
-            ProjectCreatorEmployeesInput.Name = "ProjectCreatorEmployeesInput";
             // 
             // ProjectCreatorEmployeesSearchPointer
             // 
@@ -171,19 +161,33 @@
             // ProjectCreatorVariablesInfo
             // 
             resources.ApplyResources(ProjectCreatorVariablesInfo, "ProjectCreatorVariablesInfo");
-            ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesLimitTasksCheck);
-            ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesDynamicDatesCheck);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesSubtasksLimitInput);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesTasksLimitInput);
+            ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesLimitTasksCheck);
+            ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesDynamicDatesCheck);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorCreateButton);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesLimitSubtasksPointer);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesLimitTasksPointer);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesDateTimeEnd);
-            ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariabesDateTimeStart);
+            ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesDateTimeStart);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesSeparator);
             ProjectCreatorVariablesInfo.Controls.Add(ProjectCreatorVariablesDatePointer);
             ProjectCreatorVariablesInfo.Name = "ProjectCreatorVariablesInfo";
             ProjectCreatorVariablesInfo.TabStop = false;
+            // 
+            // ProjectCreatorVariablesSubtasksLimitInput
+            // 
+            resources.ApplyResources(ProjectCreatorVariablesSubtasksLimitInput, "ProjectCreatorVariablesSubtasksLimitInput");
+            ProjectCreatorVariablesSubtasksLimitInput.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            ProjectCreatorVariablesSubtasksLimitInput.Name = "ProjectCreatorVariablesSubtasksLimitInput";
+            ProjectCreatorVariablesSubtasksLimitInput.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // ProjectCreatorVariablesTasksLimitInput
+            // 
+            resources.ApplyResources(ProjectCreatorVariablesTasksLimitInput, "ProjectCreatorVariablesTasksLimitInput");
+            ProjectCreatorVariablesTasksLimitInput.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            ProjectCreatorVariablesTasksLimitInput.Name = "ProjectCreatorVariablesTasksLimitInput";
+            ProjectCreatorVariablesTasksLimitInput.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // ProjectCreatorVariablesLimitTasksCheck
             // 
@@ -197,21 +201,12 @@
             ProjectCreatorVariablesDynamicDatesCheck.Name = "ProjectCreatorVariablesDynamicDatesCheck";
             ProjectCreatorVariablesDynamicDatesCheck.UseVisualStyleBackColor = true;
             // 
-            // ProjectCreatorVariablesSubtasksLimitInput
-            // 
-            resources.ApplyResources(ProjectCreatorVariablesSubtasksLimitInput, "ProjectCreatorVariablesSubtasksLimitInput");
-            ProjectCreatorVariablesSubtasksLimitInput.Name = "ProjectCreatorVariablesSubtasksLimitInput";
-            // 
-            // ProjectCreatorVariablesTasksLimitInput
-            // 
-            resources.ApplyResources(ProjectCreatorVariablesTasksLimitInput, "ProjectCreatorVariablesTasksLimitInput");
-            ProjectCreatorVariablesTasksLimitInput.Name = "ProjectCreatorVariablesTasksLimitInput";
-            // 
             // ProjectCreatorCreateButton
             // 
             resources.ApplyResources(ProjectCreatorCreateButton, "ProjectCreatorCreateButton");
             ProjectCreatorCreateButton.Name = "ProjectCreatorCreateButton";
             ProjectCreatorCreateButton.UseVisualStyleBackColor = true;
+            ProjectCreatorCreateButton.Click += ProjectCreatorCreateButton_Click;
             // 
             // ProjectCreatorVariablesLimitSubtasksPointer
             // 
@@ -229,11 +224,11 @@
             ProjectCreatorVariablesDateTimeEnd.Format = DateTimePickerFormat.Short;
             ProjectCreatorVariablesDateTimeEnd.Name = "ProjectCreatorVariablesDateTimeEnd";
             // 
-            // ProjectCreatorVariabesDateTimeStart
+            // ProjectCreatorVariablesDateTimeStart
             // 
-            resources.ApplyResources(ProjectCreatorVariabesDateTimeStart, "ProjectCreatorVariabesDateTimeStart");
-            ProjectCreatorVariabesDateTimeStart.Format = DateTimePickerFormat.Short;
-            ProjectCreatorVariabesDateTimeStart.Name = "ProjectCreatorVariabesDateTimeStart";
+            resources.ApplyResources(ProjectCreatorVariablesDateTimeStart, "ProjectCreatorVariablesDateTimeStart");
+            ProjectCreatorVariablesDateTimeStart.Format = DateTimePickerFormat.Short;
+            ProjectCreatorVariablesDateTimeStart.Name = "ProjectCreatorVariablesDateTimeStart";
             // 
             // ProjectCreatorVariablesSeparator
             // 
@@ -244,6 +239,14 @@
             // 
             resources.ApplyResources(ProjectCreatorVariablesDatePointer, "ProjectCreatorVariablesDatePointer");
             ProjectCreatorVariablesDatePointer.Name = "ProjectCreatorVariablesDatePointer";
+            // 
+            // ProjectCreatorEmployeeInput
+            // 
+            resources.ApplyResources(ProjectCreatorEmployeeInput, "ProjectCreatorEmployeeInput");
+            ProjectCreatorEmployeeInput.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            ProjectCreatorEmployeeInput.AutoCompleteSource = AutoCompleteSource.ListItems;
+            ProjectCreatorEmployeeInput.FormattingEnabled = true;
+            ProjectCreatorEmployeeInput.Name = "ProjectCreatorEmployeeInput";
             // 
             // ProjectCreator
             // 
@@ -262,8 +265,12 @@
             ProjectCreatorStructureInfo.PerformLayout();
             ProjectCreatorEmployeeInfo.ResumeLayout(false);
             ProjectCreatorEmployeeInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorEmployeesChosenList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorEmployeesList).EndInit();
             ProjectCreatorVariablesInfo.ResumeLayout(false);
             ProjectCreatorVariablesInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorVariablesSubtasksLimitInput).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ProjectCreatorVariablesTasksLimitInput).EndInit();
             ResumeLayout(false);
         }
 
@@ -273,29 +280,29 @@
         private GroupBox ProjectCreatorStructureInfo;
         private GroupBox ProjectCreatorEmployeeInfo;
         private GroupBox ProjectCreatorVariablesInfo;
-        private Label ProjectCreatorEmployeeLabel;
+        private Label ProjectCreatorProjectEmployeeInput;
         private TextBox ProjectCreatorProjectNameInput;
         private Label ProjectCreatorProjectEmployeePointer;
         private Label ProjectCreatorProjectNamePointer;
-        private TextBox ProjectCreatorEmployeeinput;
         private Label ProjectCreatorEmployeesSearchPointer;
         private Label ProjectCreatorVariablesDatePointer;
-        private DateTimePicker ProjectCreatorVariabesDateTimeStart;
+        private DateTimePicker ProjectCreatorVariablesDateTimeStart;
         private Label ProjectCreatorVariablesSeparator;
         private Button ProjectCreatorEmployeesAddButton;
-        private ListBox ProjectCreatorEmployeesList;
-        private TextBox ProjectCreatorEmployeesInput;
         private Button ProjectCreatorCreateButton;
         private Label ProjectCreatorVariablesLimitSubtasksPointer;
         private Label ProjectCreatorVariablesLimitTasksPointer;
         private DateTimePicker ProjectCreatorVariablesDateTimeEnd;
-        private TextBox ProjectCreatorVariablesSubtasksLimitInput;
-        private TextBox ProjectCreatorVariablesTasksLimitInput;
         private CheckBox ProjectCreatorStructureLinearCheck;
         private CheckBox ProjectCreatorStructureSecureCheck;
         private CheckBox ProjectCreatorVariablesLimitTasksCheck;
         private CheckBox ProjectCreatorVariablesDynamicDatesCheck;
-        private ListBox ProjectCreatorEmployeesChosenList;
         private Button ProjectCreatorEmployeesRemoveButton;
+        private NumericUpDown ProjectCreatorVariablesSubtasksLimitInput;
+        private NumericUpDown ProjectCreatorVariablesTasksLimitInput;
+        private DataGridView ProjectCreatorEmployeesChosenList;
+        private DataGridView ProjectCreatorEmployeesList;
+        private ComboBox ProjectCreatorProjectResponsibleInput;
+        private ComboBox ProjectCreatorEmployeeInput;
     }
 }

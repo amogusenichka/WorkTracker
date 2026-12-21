@@ -1,14 +1,14 @@
 USE [WorkTracker]
 GO
 
-/****** Об'єкт:  StoredProcedure [dbo].[usp_GetMyProjects]    Дата створення скрипту: 17.12.2026 22:22:26 ******/ 
+/****** Об'єкт:  StoredProcedure [dbo].[usp_GetMyProjects]    Дата створення скрипту: 19.12.2026 18:50:38 ******/ 
 SET ANSI_NULLS ON
 GO
 
 SET QUOTED_IDENTIFIER ON
 GO
 
-create   procedure [dbo].[usp_GetMyProjects] 
+ALTER   procedure [dbo].[usp_GetMyProjects] 
 @token varbinary(32)
 as
 begin
@@ -32,4 +32,5 @@ where pe.project_id = p.project_id and pe.employee_id = @emp)
 order by p.project_name;
 end
 GO
+
 

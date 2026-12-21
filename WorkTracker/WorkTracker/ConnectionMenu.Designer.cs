@@ -44,10 +44,9 @@
             PasswordConnectionPointer = new Label();
             LoginConnectionPointer = new Label();
             ProjectListConnectionHeader = new GroupBox();
-            ServerConnectionCancelAllButton = new Button();
-            SaveChangesConnectionButton = new Button();
             ServerConnectionProjectChoose = new Button();
             ServerConnectionProjectList = new ListBox();
+            ServerConnectionCancelAllButton = new Button();
             ServerConnectionHeader.SuspendLayout();
             LoginConnectionHeader.SuspendLayout();
             ProjectListConnectionHeader.SuspendLayout();
@@ -210,7 +209,6 @@
             // ProjectListConnectionHeader
             // 
             ProjectListConnectionHeader.Controls.Add(ServerConnectionCancelAllButton);
-            ProjectListConnectionHeader.Controls.Add(SaveChangesConnectionButton);
             ProjectListConnectionHeader.Controls.Add(ServerConnectionProjectChoose);
             ProjectListConnectionHeader.Controls.Add(ServerConnectionProjectList);
             ProjectListConnectionHeader.Location = new Point(0, 264);
@@ -220,24 +218,6 @@
             ProjectListConnectionHeader.TabIndex = 2;
             ProjectListConnectionHeader.TabStop = false;
             ProjectListConnectionHeader.Text = "Проєкти";
-            // 
-            // ServerConnectionCancelAllButton
-            // 
-            ServerConnectionCancelAllButton.Location = new Point(18, 151);
-            ServerConnectionCancelAllButton.Name = "ServerConnectionCancelAllButton";
-            ServerConnectionCancelAllButton.Size = new Size(75, 23);
-            ServerConnectionCancelAllButton.TabIndex = 9;
-            ServerConnectionCancelAllButton.Text = "Вийти";
-            ServerConnectionCancelAllButton.UseVisualStyleBackColor = true;
-            // 
-            // SaveChangesConnectionButton
-            // 
-            SaveChangesConnectionButton.Location = new Point(265, 151);
-            SaveChangesConnectionButton.Name = "SaveChangesConnectionButton";
-            SaveChangesConnectionButton.Size = new Size(75, 23);
-            SaveChangesConnectionButton.TabIndex = 8;
-            SaveChangesConnectionButton.Text = "Зберегти";
-            SaveChangesConnectionButton.UseVisualStyleBackColor = true;
             // 
             // ServerConnectionProjectChoose
             // 
@@ -259,6 +239,15 @@
             ServerConnectionProjectList.Size = new Size(346, 109);
             ServerConnectionProjectList.TabIndex = 0;
             ServerConnectionProjectList.SelectedIndexChanged += ServerConnectionProjectList_SelectedIndexChanged;
+            // 
+            // ServerConnectionCancelAllButton
+            // 
+            ServerConnectionCancelAllButton.Location = new Point(265, 151);
+            ServerConnectionCancelAllButton.Name = "ServerConnectionCancelAllButton";
+            ServerConnectionCancelAllButton.Size = new Size(75, 23);
+            ServerConnectionCancelAllButton.TabIndex = 9;
+            ServerConnectionCancelAllButton.Text = "Вийти";
+            ServerConnectionCancelAllButton.UseVisualStyleBackColor = true;
             // 
             // ConnectionMenu
             // 
@@ -300,7 +289,6 @@
         private Button AccountLoginButton;
         private ListBox ServerConnectionProjectList;
         private Button ServerConnectionProjectChoose;
-        private Button SaveChangesConnectionButton;
         private Button ServerConnectionChangeServerButton;
         private Label ServerConnectionHint1;
         private Button AccountChangeButton;

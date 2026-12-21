@@ -101,7 +101,7 @@
             Filter5 = new GroupBox();
             DateTimeFilterBox = new DateTimePicker();
             TaskDateTimeFilterPointer = new Label();
-            ProjecTable = new DataGridView();
+            ProjectTable = new DataGridView();
             DeviationMenuPanel = new GroupBox();
             LateFinishViewPointer = new GroupBox();
             LateFinishValue = new Label();
@@ -116,8 +116,8 @@
             UnsavedChangesPointer = new Label();
             TaskNumber = new DataGridViewTextBoxColumn();
             TaskName = new DataGridViewTextBoxColumn();
-            TaskEmployee = new DataGridViewTextBoxColumn();
-            TaskRole = new DataGridViewTextBoxColumn();
+            TaskEmployee = new DataGridViewComboBoxColumn();
+            TaskRole = new DataGridViewComboBoxColumn();
             TaskPlanStart = new DataGridViewTextBoxColumn();
             TaskPlanEnd = new DataGridViewTextBoxColumn();
             TaskFactStart = new DataGridViewTextBoxColumn();
@@ -139,7 +139,7 @@
             Header1.SuspendLayout();
             Filter1.SuspendLayout();
             Filter5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)ProjecTable).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)ProjectTable).BeginInit();
             DeviationMenuPanel.SuspendLayout();
             LateFinishViewPointer.SuspendLayout();
             LateStartViewPointer.SuspendLayout();
@@ -164,7 +164,7 @@
             MainMenuPanel.Controls.Add(Header1, 0, 1);
             MainMenuPanel.Controls.Add(Filter1, 0, 2);
             MainMenuPanel.Controls.Add(Filter5, 4, 2);
-            MainMenuPanel.Controls.Add(ProjecTable, 0, 3);
+            MainMenuPanel.Controls.Add(ProjectTable, 0, 3);
             MainMenuPanel.Controls.Add(DeviationMenuPanel, 0, 4);
             MainMenuPanel.Controls.Add(State1, 0, 5);
             MainMenuPanel.Name = "MainMenuPanel";
@@ -600,15 +600,15 @@
             resources.ApplyResources(TaskDateTimeFilterPointer, "TaskDateTimeFilterPointer");
             TaskDateTimeFilterPointer.Name = "TaskDateTimeFilterPointer";
             // 
-            // ProjecTable
+            // ProjectTable
             // 
-            resources.ApplyResources(ProjecTable, "ProjecTable");
-            ProjecTable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            ProjecTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            ProjecTable.Columns.AddRange(new DataGridViewColumn[] { TaskNumber, TaskName, TaskEmployee, TaskRole, TaskPlanStart, TaskPlanEnd, TaskFactStart, TaskFactEnd, TaskStatus, TaskPercentage, TaskCheck });
-            MainMenuPanel.SetColumnSpan(ProjecTable, 6);
-            ProjecTable.Name = "ProjecTable";
-            ProjecTable.RowHeadersVisible = false;
+            resources.ApplyResources(ProjectTable, "ProjectTable");
+            ProjectTable.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            ProjectTable.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            ProjectTable.Columns.AddRange(new DataGridViewColumn[] { TaskNumber, TaskName, TaskEmployee, TaskRole, TaskPlanStart, TaskPlanEnd, TaskFactStart, TaskFactEnd, TaskStatus, TaskPercentage, TaskCheck });
+            MainMenuPanel.SetColumnSpan(ProjectTable, 6);
+            ProjectTable.Name = "ProjectTable";
+            ProjectTable.RowHeadersVisible = false;
             // 
             // DeviationMenuPanel
             // 
@@ -710,11 +710,15 @@
             // 
             resources.ApplyResources(TaskEmployee, "TaskEmployee");
             TaskEmployee.Name = "TaskEmployee";
+            TaskEmployee.Resizable = DataGridViewTriState.True;
+            TaskEmployee.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // TaskRole
             // 
             resources.ApplyResources(TaskRole, "TaskRole");
             TaskRole.Name = "TaskRole";
+            TaskRole.Resizable = DataGridViewTriState.True;
+            TaskRole.SortMode = DataGridViewColumnSortMode.Automatic;
             // 
             // TaskPlanStart
             // 
@@ -789,7 +793,7 @@
             Filter1.PerformLayout();
             Filter5.ResumeLayout(false);
             Filter5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)ProjecTable).EndInit();
+            ((System.ComponentModel.ISupportInitialize)ProjectTable).EndInit();
             DeviationMenuPanel.ResumeLayout(false);
             LateFinishViewPointer.ResumeLayout(false);
             LateFinishViewPointer.PerformLayout();
@@ -854,18 +858,7 @@
         private Label TaskStatusFilterPointer;
         private DateTimePicker DateTimeFilterBox;
         private Label TaskDateTimeFilterPointer;
-        private DataGridView ProjecTable;
-        private DataGridViewTextBoxColumn TaskNumber;
-        private DataGridViewTextBoxColumn TaskName;
-        private DataGridViewTextBoxColumn TaskEmployee;
-        private DataGridViewTextBoxColumn TaskRole;
-        private DataGridViewTextBoxColumn TaskPlanStart;
-        private DataGridViewTextBoxColumn TaskPlanEnd;
-        private DataGridViewTextBoxColumn TaskFactStart;
-        private DataGridViewTextBoxColumn TaskFactEnd;
-        private DataGridViewComboBoxColumn TaskStatus;
-        private DataGridViewTextBoxColumn TaskPercentage;
-        private DataGridViewCheckBoxColumn TaskCheck;
+        private DataGridView ProjectTable;
         private GroupBox DeviationMenuPanel;
         private GroupBox TasksMenuPanel;
         private GroupBox HoursMenuPanel;
@@ -903,5 +896,16 @@
         private Label TaskCountAmountDone;
         private Label TaskCountAmountTotal;
         private ToolStripSeparator CreateToolSeparartor;
+        private DataGridViewTextBoxColumn TaskNumber;
+        private DataGridViewTextBoxColumn TaskName;
+        private DataGridViewComboBoxColumn TaskEmployee;
+        private DataGridViewComboBoxColumn TaskRole;
+        private DataGridViewTextBoxColumn TaskPlanStart;
+        private DataGridViewTextBoxColumn TaskPlanEnd;
+        private DataGridViewTextBoxColumn TaskFactStart;
+        private DataGridViewTextBoxColumn TaskFactEnd;
+        private DataGridViewComboBoxColumn TaskStatus;
+        private DataGridViewTextBoxColumn TaskPercentage;
+        private DataGridViewCheckBoxColumn TaskCheck;
     }
 }

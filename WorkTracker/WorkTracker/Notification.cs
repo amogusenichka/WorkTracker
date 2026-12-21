@@ -168,6 +168,10 @@ public static class Messages
         _ => new("ERR-900", Severity.Error, "Непередбачена помилка", ex.ToString())
     };
 
+    public static AppMessage ProjectNameEmpty => new("ERR-401", Severity.Warning, "Введіть назву проєкту.");
+    public static AppMessage ResponsibleNotSelected => new("ERR-402", Severity.Warning, "Оберіть відповідального за проєкт зі списку.");
+    public static AppMessage ProjectDatesInvalid => new("ERR-403", Severity.Warning, "Дата завершення не може бути раніше дати початку.");
+
     //серверні помилки throw 5000x з процедур, текст з'являється по номеру, а не з серверного повідомлення
     public static AppMessage FromSql(SqlException ex)
     {

@@ -4,6 +4,8 @@ using System.Globalization;
 using Microsoft.Data.SqlClient;
 using System.Configuration;
 using WorkTracker.UI;
+using System.Data;
+
 
 namespace WorkTracker
 {
@@ -115,7 +117,8 @@ namespace WorkTracker
             AccountLoginButton.Enabled = false;
 
             var login = LoginServerInput.Text.Trim();
-            if (login.Length == 0 || LoginServerInput.Text.Length == 0)
+            var password = PasswordServerInput.Text;
+            if (login.Length == 0 || password.Length == 0)
             {
                 Notify.Show(this, Messages.LoginEmpty);
                 SetBusy(false);
@@ -131,7 +134,7 @@ namespace WorkTracker
 
             try
             {
-                var result = await DbApi.LoginAsync(LoginServerInput.Text, PasswordServerInput.Text);
+                var result = await DbApi.LoginAsync(login, password, cToken);
                 DbSession.SetLogin(result.Employee, result.Token, result.ExpiresAt);
                 loggedIn = true;
             }

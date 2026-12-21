@@ -29,6 +29,10 @@ namespace WorkTracker
         {
             using var connectionMenu = new ConnectionMenu();
             connectionMenu.ShowDialog();
+            
+            //Виклик вікна створювача проєктів для перегляду та тестування
+            //using var projectMenu = new ProjectCreator();
+            //projectMenu.ShowDialog();
         }
 
         private void CreateProjectCreateOption_Click(object sender, EventArgs e)

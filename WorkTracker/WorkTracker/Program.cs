@@ -12,7 +12,7 @@ namespace WorkTracker
         {
 
 
-            var culture = new CultureInfo("uk"); 
+            var culture = new CultureInfo("uk-UA");
             CultureInfo.DefaultThreadCurrentUICulture = culture;
             Thread.CurrentThread.CurrentUICulture = culture;
 

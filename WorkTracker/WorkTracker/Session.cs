@@ -6,8 +6,9 @@ using System.Data;
 using System.Text;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Data.SqlClient.DataClassification;
 
-namespace WorkTracker;
+namespace WorkTracker.Data;
 
 public enum AppState { Disconnected, Connected, LoggedIn, ProjectOpen }
 
@@ -25,6 +26,19 @@ public sealed record ProjectInfo(int ProjectId, string Name, bool IsSecure, bool
     public override string ToString() => Name; // combobox відображає назву
 }
 
+public sealed class NewProject
+{
+    public string Name { get; init; } = string.Empty;
+    public string? ResponsibleLogin { get; init; } //для CRUD = null сервер буде брати поточного користувача
+    public bool IsLinear { get; init; }
+    public bool IsDynamicDates { get; init; }
+    public DateTime? Start { get; init; } //тільки при IsDynamicDates = false
+    public DateTime? End { get; init; }
+    public bool IsLimited { get; init; }
+    public int? MaxTasks { get; init; } // тільки при IsLimited = true
+    public int? MaxSubtasks { get; init; }
+    public IReadOnlyCollection<int> MemberIds { get; init; } = Array.Empty<int>(); //без відповідаючиого
+}
 public sealed record LoginResult(EmployeeInfo Employee, byte[] Token, DateTime ExpiresAt);
 
 // постійного відкриого підключення немає. кожен запит відкриває коротке підключення.
@@ -98,7 +112,7 @@ public static class DbSession
 
 }
 
-public static class DbApi
+public static partial class DbApi
 {
     private static async Task<SqlConnection> OpenAsync(CancellationToken cToken)
     {
@@ -151,11 +165,21 @@ public static class DbApi
 
         var list = new List<ProjectInfo>();
         await using var read = await cmd.ExecuteReaderAsync(cToken);
-        int iStart = read.GetOrdinal("project_start"), iEnd = read.GetOrdinal("project_end");
-        int maxTasks = read.GetOrdinal("max_tasks"), maxSub = read.GetOrdinal("max_subtasks"); ;
         while (await read.ReadAsync(cToken))
         {
-            list.Add(new ProjectInfo(
+            list.Add(ReadProject(read));
+        }
+        return list;
+    }
+
+    private static ProjectInfo ReadProject(SqlDataReader read)
+    {
+        int iStart = read.GetOrdinal("project_start"),
+            iEnd = read.GetOrdinal("project_end");
+        int iMaxT = read.GetOrdinal("max_tasks"),
+            iMaxS = read.GetOrdinal("max_subtasks");
+        return new ProjectInfo
+            (
                 read.GetInt32(read.GetOrdinal("project_id")),
                 read.GetString(read.GetOrdinal("project_name")),
                 read.GetBoolean(read.GetOrdinal("is_secure")),
@@ -164,12 +188,9 @@ public static class DbApi
                 read.GetBoolean(read.GetOrdinal("is_limited")),
                 read.IsDBNull(iStart) ? null : read.GetDateTime(iStart),
                 read.IsDBNull(iEnd) ? null : read.GetDateTime(iEnd),
-                read.IsDBNull(maxTasks) ? null : read.GetByte(maxTasks),
-                read.IsDBNull(maxSub) ? null : read.GetByte(maxSub)
-                )
-                );
-        }
-        return list;
+                read.IsDBNull(iMaxT) ? null : Convert.ToInt32(read.GetValue(iMaxT)),
+                read.IsDBNull(iMaxS) ? null : Convert.ToInt32(read.GetValue(iMaxS))
+            );
     }
 
     //якщо сервер недоступний - токен закінчується сам
@@ -187,6 +208,50 @@ public static class DbApi
             await cmd.ExecuteNonQueryAsync(cTokenSource.Token);
         }
         catch { /* тут щось можна додати мабуть... */}
+    }
+
+    public static async Task<DataTable> GetEmployeesAsync(CancellationToken cToken = default)
+    {
+        await using var connect = await OpenAsync(cToken);
+        await using var cmd = new SqlCommand("dbo.usp_GetEmployees", connect) { CommandType = CommandType.StoredProcedure };
+        cmd.Parameters.Add("@token", SqlDbType.VarBinary, 32).Value = RequireToken();
+
+        await using var returnResult = await cmd.ExecuteReaderAsync(cToken);
+        var table = new DataTable();
+        table.Load(returnResult);
+        return table;
+    }
+
+    public static async Task<ProjectInfo> CreateProjectAsync(NewProject proj, CancellationToken cToken = default)
+    {
+        await using var connect = await OpenAsync(cToken);
+        await using var cmd = new SqlCommand("dbo.usp_CreateProject", connect) { CommandType = CommandType.StoredProcedure };
+
+        var parameter = cmd.Parameters;
+
+        parameter.Add("@token", SqlDbType.VarBinary, 32).Value = RequireToken();
+        parameter.Add("@name", SqlDbType.NVarChar, 200).Value = proj.Name;
+        parameter.Add("@responsible_login", SqlDbType.NVarChar, 50).Value = (object?)proj.ResponsibleLogin ?? DBNull.Value;
+        parameter.Add("@is_linear", SqlDbType.Bit).Value = proj.IsLinear;
+        parameter.Add("@is_dynamic_dates", SqlDbType.Bit).Value = proj.IsDynamicDates;
+        parameter.Add("@project_start", SqlDbType.Date).Value = (object?)proj.Start?.Date ?? DBNull.Value;
+        parameter.Add("@project_end", SqlDbType.Date).Value = (object?)proj.End?.Date ?? DBNull.Value;
+        parameter.Add("@is_limited", SqlDbType.Bit).Value = proj.IsLimited;
+        parameter.Add("@max_tasks", SqlDbType.Int).Value = (object?)proj.MaxTasks ?? DBNull.Value;
+        parameter.Add("@max_subtasks", SqlDbType.Int).Value = (object?)proj.MaxSubtasks ?? DBNull.Value;
+
+        //Працівники передаються одним табличним параметром через dbo.IdList
+        var members = new DataTable();
+        members.Columns.Add("id", typeof(int));
+        foreach (var id in proj.MemberIds.Distinct()) members.Rows.Add(id);
+        var typeValueProj = parameter.Add("@members", SqlDbType.Structured);
+        typeValueProj.TypeName = "dbo.IdList";
+        typeValueProj.Value = members;
+
+        await using var readResult = await cmd.ExecuteReaderAsync(cToken);
+        if (!await readResult.ReadAsync(cToken))
+            throw new InvalidOperationException("usp_CreateProject не повернула дані.");
+        return ReadProject(readResult);
     }
 
     //налаштування після змін серверу, зберігається тільки адреса - усе інше не зберігається.

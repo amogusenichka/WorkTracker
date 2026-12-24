@@ -9,6 +9,7 @@ namespace WorkTracker
     public partial class MainMenu : Form
     {
         private readonly ProjectTableController _tasks;
+        private readonly ProjectTableFilters _filters;
         private int? _loadedProjectId;
         private const int AutoSaveIntervalSeconds = 300;
         private int _autoSaveSecondsRemaining = AutoSaveIntervalSeconds;
@@ -23,6 +24,14 @@ namespace WorkTracker
             ConnectionTool.Click += (_, _) => ShowConnectionDialog();
 
             _tasks = new ProjectTableController(ProjectTable, this);
+            _filters = new ProjectTableFilters(
+                _tasks,
+                TaskNumberFilterBox,
+                TaskEmployeeFilterBox,
+                TaskRoleFilterBox,
+                TaskStatusFilterBox,
+                DateTimeFilterBox,
+                DateTimeFilterCheck);
             _tasks.DirtyChanged += (_, _) => UpdateUiState();
             UpdateUiState();
             _tasks.Status += text => StateHint.Text = text;
@@ -35,7 +44,7 @@ namespace WorkTracker
                     if (!_tasks.EditMode) EditTaskCreateOption.Checked = false;
                     else ResetAutoSaveCountdown();
                 }
-                else if (!await _tasks.FinishEditingAsync())
+                else if (_tasks.EditMode && !await _tasks.FinishEditingAsync())
                 {
                     EditTaskCreateOption.Checked = true;
                 }
@@ -47,7 +56,12 @@ namespace WorkTracker
             };
             SaveChangesSaveOption.Click += async (_, _) =>
             {
-                if (await _tasks.SaveAsync(silent: false)) ResetAutoSaveCountdown();
+                if (await _tasks.SaveAsync(silent: false))
+                {
+                    if (!_tasks.HasCompletelyEmptyRows) _tasks.EditMode = false;
+                    if (!_tasks.EditMode) EditTaskCreateOption.Checked = false;
+                    ResetAutoSaveCountdown();
+                }
             };
             AutoSaveTimer.Tick += OnAutoSaveTimerTick;
             AutoSaveTimerString.Text = "00:00";
@@ -61,6 +75,7 @@ namespace WorkTracker
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             DbSession.Changed -= OnSessionChanged;
+            _filters.Dispose();
             base.OnFormClosed(e);
         }
 
@@ -83,7 +98,7 @@ namespace WorkTracker
             using var connectionMenu = new ConnectionMenu();
             connectionMenu.ShowDialog();
 
-            //Виклик вікна створювача проєктів для перегляду та тестування
+            //виклик вікна створювача проєктів для перегляду та тестування
             //using var projectMenu = new ProjectCreator();
             //projectMenu.ShowDialog();
         }

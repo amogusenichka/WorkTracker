@@ -98,9 +98,10 @@
             ProjectNameHeader = new Label();
             ProjectNameHeaderPointer = new Label();
             Filter1 = new GroupBox();
-            TaskNumberBox = new ComboBox();
+            TaskNumberFilterBox = new ComboBox();
             TaskNumberFilterPointer = new Label();
             Filter5 = new GroupBox();
+            DateTimeFilterCheck = new CheckBox();
             DateTimeFilterBox = new DateTimePicker();
             TaskDateTimeFilterPointer = new Label();
             ProjectTable = new DataGridView();
@@ -578,16 +579,16 @@
             // Filter1
             // 
             resources.ApplyResources(Filter1, "Filter1");
-            Filter1.Controls.Add(TaskNumberBox);
+            Filter1.Controls.Add(TaskNumberFilterBox);
             Filter1.Controls.Add(TaskNumberFilterPointer);
             Filter1.Name = "Filter1";
             Filter1.TabStop = false;
             // 
-            // TaskNumberBox
+            // TaskNumberFilterBox
             // 
-            resources.ApplyResources(TaskNumberBox, "TaskNumberBox");
-            TaskNumberBox.FormattingEnabled = true;
-            TaskNumberBox.Name = "TaskNumberBox";
+            resources.ApplyResources(TaskNumberFilterBox, "TaskNumberFilterBox");
+            TaskNumberFilterBox.FormattingEnabled = true;
+            TaskNumberFilterBox.Name = "TaskNumberFilterBox";
             // 
             // TaskNumberFilterPointer
             // 
@@ -598,10 +599,17 @@
             // 
             resources.ApplyResources(Filter5, "Filter5");
             MainMenuPanel.SetColumnSpan(Filter5, 2);
+            Filter5.Controls.Add(DateTimeFilterCheck);
             Filter5.Controls.Add(DateTimeFilterBox);
             Filter5.Controls.Add(TaskDateTimeFilterPointer);
             Filter5.Name = "Filter5";
             Filter5.TabStop = false;
+            // 
+            // DateTimeFilterCheck
+            // 
+            resources.ApplyResources(DateTimeFilterCheck, "DateTimeFilterCheck");
+            DateTimeFilterCheck.Name = "DateTimeFilterCheck";
+            DateTimeFilterCheck.UseVisualStyleBackColor = true;
             // 
             // DateTimeFilterBox
             // 
@@ -875,7 +883,7 @@
         private Label TaskRoleFilterPointer;
         private ComboBox TaskEmployeeFilterBox;
         private Label TaskEmployeePointer;
-        private ComboBox TaskNumberBox;
+        private ComboBox TaskNumberFilterBox;
         private ComboBox TaskStatusFilterBox;
         private Label TaskStatusFilterPointer;
         private DateTimePicker DateTimeFilterBox;
@@ -932,5 +940,6 @@
         private Label AutoSaveTimerString;
         private PictureBox StateHintWarning;
         private System.Windows.Forms.Timer StateHintWarningTimer;
+        private CheckBox DateTimeFilterCheck;
     }
 }

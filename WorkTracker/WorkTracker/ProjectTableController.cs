@@ -42,7 +42,7 @@ public sealed class ProjectTableController
 
     private static readonly string[] RequiredColumns =
     {
-        "id", "rv", "sort_key", "number", "name", "login", "role", "plan_start", "plan_end", "fact_start", "fact_end", "status", "percent", "chk"
+        "id", "rv", "sort_key", "number", "name", "login", "role", "plan_start", "plan_end", "fact_start", "fact_end", "status", "percent", "chk", "filter_visible"
     };
 
     //поля, які відправляютьcя на сервер
@@ -85,6 +85,7 @@ public sealed class ProjectTableController
     private string? _numberBeforeEdit;
 
     public event EventHandler? DirtyChanged;
+    public event EventHandler? RowsChanged;
     public event Action<string>? Status;
     public event EventHandler? SessionExpired;
 
@@ -108,7 +109,7 @@ public sealed class ProjectTableController
         foreach (var required in RequiredColumns)
             if (!_table.Columns.Contains(required))
                 throw new InvalidOperationException($"У таблиці не має колонки {required}. Перевір NewTable() і що _table не підмінюється іншою таблицею.");
-        _view = new DataView(_table) { Sort = "sort_key" }; //можливо потім зміню
+        _view = new DataView(_table) { Sort = "sort_key", RowFilter = "[filter_visible] = true" }; //можливо потім зміню
         _binding.DataSource = _view;
 
         grid.AutoGenerateColumns = false;
@@ -182,6 +183,7 @@ public sealed class ProjectTableController
         table.Columns.Add("status", typeof(int));
         table.Columns.Add("percent", typeof(string));
         table.Columns.Add(new DataColumn("chk", typeof(bool)) { DefaultValue = false });
+        table.Columns.Add(new DataColumn("filter_visible", typeof(bool)) { DefaultValue = true });
         return table;
     }
 
@@ -216,6 +218,19 @@ public sealed class ProjectTableController
 
     public int UnsavedCellChangeCount => _table.Rows.Cast<DataRow>().Sum(CountChangedCells);
 
+    public bool HasCompletelyEmptyRows => Live().Any(IsCompletelyEmptyRow);
+
+    internal IReadOnlyList<DataRow> FilterRows => Live().ToList();
+
+    internal IReadOnlyList<(int Id, string Text)> StatusFilterOptions =>
+        Statuses.Select(status => (status.Id, status.Text)).ToList();
+
+    internal void ApplyRowFilter(Func<DataRow, bool>? predicate)
+    {
+        foreach (var row in Live())
+            row["filter_visible"] = predicate?.Invoke(row) ?? true;
+    }
+
     public void Clear()
     {
         _loading = true;
@@ -226,6 +241,7 @@ public sealed class ProjectTableController
         _editMode = false;
         ApplyEditMode();
         UpdateDirty();
+        RowsChanged?.Invoke(this, EventArgs.Empty);
     }
 
     public async Task LoadAsync(ProjectInfo project)
@@ -257,7 +273,7 @@ public sealed class ProjectTableController
                 {
                     subt["work_item_id"], subt["row_version"], long.MaxValue, NumberOf(subt), subt["name"], subt["employee_login"],
                     string.Empty, subt["planned_start"], subt["planned_end"], subt["actual_start"], subt["actual_end"],
-                    sub ? Convert.ToInt32(subt["status_id"]) : 1, string.Empty, false
+                    sub ? Convert.ToInt32(subt["status_id"]) : 1, string.Empty, false, true
                 }, true);
             }
         }
@@ -385,7 +401,7 @@ public sealed class ProjectTableController
         switch (dialog.ShowDialog(_owner))
         {
             case DialogResult.Yes:
-                if (!await SaveAsync(silent: false) || HasChanges) return false;
+                if (!await SaveAsync(silent: false) || HasCompletelyEmptyRows) return false;
                 break;
             case DialogResult.No:
                 _table.RejectChanges();
@@ -645,6 +661,16 @@ public sealed class ProjectTableController
         return cols.Any(col => !Equals(row[col, DataRowVersion.Original], row[col, DataRowVersion.Current]));
     }
 
+    private static bool IsCompletelyEmptyRow(DataRow row) =>
+        new[] { "number", "name", "login", "plan_start", "plan_end" }
+            .All(column => row[column] is DBNull || row[column] is string value && string.IsNullOrWhiteSpace(value));
+
+    private void CloseEditModeWhenNoEmptyRows()
+    {
+        if (EditMode && !HasCompletelyEmptyRows)
+            EditMode = false;
+    }
+
     private static int CountChangedCells(DataRow row)
     {
         var columns = row.RowState == DataRowState.Deleted
@@ -761,6 +787,7 @@ public sealed class ProjectTableController
         finally { _inRecalc = false; }
 
         UpdateDirty();
+        RowsChanged?.Invoke(this, EventArgs.Empty);
         _grid.Invalidate();
     }
 
@@ -932,15 +959,33 @@ public sealed class ProjectTableController
             && norm == Str(row, "number"))
             return null; //номер не змінювався
 
-        if (Live().Any(r => r != row
-            && Str(r, "number") == norm))
+        bool numberIsOccupied = Live().Any(r => r != row
+            && Str(r, "number") == norm);
+        if (numberIsOccupied && (row is null || string.IsNullOrEmpty(Str(row, "number"))))
             return Messages.DuplicateNumber;
 
         string parent = major.ToString(CultureInfo.InvariantCulture);
         if (sub
-            && !Live().Any(row => IsTask(row)
-            && Str(row, "number") == parent))
+            && !Live().Any(candidate => IsTask(candidate)
+            && Str(candidate, "number") == parent))
             return Messages.ParentMissing;
+
+        if (!numberIsOccupied)
+        {
+            int lastSiblingNumber = Live()
+                .Where(candidate => candidate != row
+                    && (sub
+                        ? IsSubtask(candidate) && Str(candidate, "number").StartsWith(parent + ".", StringComparison.Ordinal)
+                        : IsTask(candidate)))
+                .Select(candidate => TryParseNumber(Str(candidate, "number"), out int candidateMajor, out int? candidateMinor, out _)
+                    ? sub ? candidateMinor ?? 0 : candidateMajor
+                    : 0)
+                .DefaultIfEmpty(0)
+                .Max();
+            int expected = lastSiblingNumber + 1;
+            if ((sub ? minor!.Value : major) != expected)
+                return Messages.NumberSequenceInvalid;
+        }
 
         if (_project is { IsLimited: true })
         {
@@ -999,7 +1044,18 @@ public sealed class ProjectTableController
                 drv["number"] = norm; //01 стає 1
                 current = norm;
             }
-            RenumberChildren(_numberBeforeEdit, current, drv.Row);
+            string? oldNumber = _numberBeforeEdit;
+            if (!string.IsNullOrEmpty(oldNumber) && oldNumber != current)
+            {
+                var displaced = Live().FirstOrDefault(row => row != drv.Row
+                    && Str(row, "number") == current);
+                if (displaced is not null)
+                {
+                    RenumberChildren(current, oldNumber, displaced);
+                    displaced["number"] = oldNumber;
+                }
+            }
+            RenumberChildren(oldNumber, current, drv.Row);
             if (IsTask(drv.Row)) drv["login"] = DBNull.Value; //у задачі немає виконавця
         }
         QueueRecalc();

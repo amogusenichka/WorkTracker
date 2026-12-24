@@ -175,6 +175,7 @@ public static class Messages
     //обробка повідомлень до таблиці проєкту
     public static AppMessage InvalidNumber => new("ERR-413", Severity.Warning, "Номер має вигляд 1 (задача) або 1.1 (підзадача).");
     public static AppMessage DuplicateNumber => new("ERR-410", Severity.Warning, "Такий номер уже використовується");
+    public static AppMessage NumberSequenceInvalid => new("ERR-417", Severity.Warning, "Номер має бути наступним після останнього номера.");
     public static AppMessage ParentMissing => new("ERR-412", Severity.Warning, "Спочатку створыть задачу-батька з таким номером.");
     public static AppMessage TypeChange => new("ERR-411", Severity.Warning, "Не можна перетворити задачу на підзадачу або навпаки");
     public static AppMessage TaskLimit => new("ERR-406", Severity.Warning, "Досягнуто ліміт задач проєкту");

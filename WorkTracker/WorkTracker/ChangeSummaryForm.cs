@@ -6,6 +6,7 @@ namespace WorkTracker;
 
 internal sealed class ChangeSummaryForm : Form
 {
+    private readonly ProjectTableController _editMode;
     public ChangeSummaryForm(string text, bool allowExitChoices = false)
     {
         Text = "Зміни в таблиці";

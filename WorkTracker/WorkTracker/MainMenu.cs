@@ -21,10 +21,10 @@ namespace WorkTracker
             DbSession.Changed += OnSessionChanged;
             Shown += (_, _) => ShowConnectionDialog();
             ConnectionTool.Click += (_, _) => ShowConnectionDialog();
-            UpdateUiState();
 
             _tasks = new ProjectTableController(ProjectTable, this);
             _tasks.DirtyChanged += (_, _) => UpdateUiState();
+            UpdateUiState();
             _tasks.Status += text => StateHint.Text = text;
             _tasks.SessionExpired += (_, _) => ShowConnectionDialog();
             EditTaskCreateOption.CheckedChanged += async (_, _) =>
@@ -103,6 +103,7 @@ namespace WorkTracker
             this.ProjectNameHeader.Text = DbSession.CurrentProject?.Name ?? "-";
             this.LoginHeader.Text = DbSession.Employee is { } emp ? $"{emp.Login} ({emp.BusinessRole(CultureInfo.CurrentUICulture)})"
                 : "-";
+            UnsavedChangesCount.Text = _tasks.UnsavedCellChangeCount.ToString(CultureInfo.InvariantCulture);
 
             SaveTool.Enabled = open;
             ViewTool.Enabled = open;

@@ -81,6 +81,7 @@ public sealed class ProjectTableController
 
     private ProjectInfo? _project;
     private bool _editMode, _loading, _inRecalc, _recalcQueued, _busy, _lastDirty;
+    private int _lastChangeCount;
     private string? _numberBeforeEdit;
 
     public event EventHandler? DirtyChanged;
@@ -212,6 +213,8 @@ public sealed class ProjectTableController
 
     public bool HasChanges => _table.Rows.Cast<DataRow>().Any(row =>
     row.RowState == DataRowState.Deleted ? row["id", DataRowVersion.Original] is int : IsDirty(row));
+
+    public int UnsavedCellChangeCount => _table.Rows.Cast<DataRow>().Sum(CountChangedCells);
 
     public void Clear()
     {
@@ -408,9 +411,17 @@ public sealed class ProjectTableController
             text.AppendLine();
         }
 
-        var changes = Live().Where(IsDirty).Select(DescribeChanged).ToList();
+        var changes = new List<string>();
+        if (payload.SentRows.Count > 0 || payload.DeletedRows.Count > 0)
+            changes.Add("Можна зберегти:");
+        changes.AddRange(payload.SentRows.Select(DescribeChanged));
         changes.AddRange(payload.DeletedRows.Select(row =>
             $"- {row["number", DataRowVersion.Original]} {row["name", DataRowVersion.Original]}"));
+        if (payload.UnsendableRows.Count > 0)
+        {
+            changes.Add("Не можна зберегти — перевірте незаповнені або некоректні значення:");
+            changes.AddRange(payload.UnsendableRows.Select(item => $"{DescribeChanged(item.Row)} — {item.Reason}"));
+        }
         if (changes.Count > 0)
         {
             text.AppendLine("Несохранённые изменения:");
@@ -428,6 +439,7 @@ public sealed class ProjectTableController
         public readonly List<int> DeletedIds = new();
         public readonly List<DataRow> SentRows = new();
         public readonly List<DataRow> DeletedRows = new();
+        public readonly List<(DataRow Row, string Reason)> UnsendableRows = new();
         public readonly List<string> Log = new();
         public int Skipped;
     }
@@ -469,6 +481,7 @@ public sealed class ProjectTableController
             if (!ready)
             {
                 payload.Skipped++;
+                payload.UnsendableRows.Add((row, GetSaveBlockReason(row, sendableTaskNumbers, cleanSavedTaskNumbers)));
                 continue;
             }
             AddItem(payload, row);
@@ -631,6 +644,47 @@ public sealed class ProjectTableController
         var cols = IsSubtask(row) ? SubtaskPersisted : TaskPersisted;
         return cols.Any(col => !Equals(row[col, DataRowVersion.Original], row[col, DataRowVersion.Current]));
     }
+
+    private static int CountChangedCells(DataRow row)
+    {
+        var columns = row.RowState == DataRowState.Deleted
+            ? (row["number", DataRowVersion.Original] as string)?.Contains('.') == true ? SubtaskPersisted : TaskPersisted
+            : IsSubtask(row) ? SubtaskPersisted : TaskPersisted;
+
+        if (row.RowState == DataRowState.Deleted)
+            return columns.Count(column => row[column, DataRowVersion.Original] is not DBNull
+                && row[column, DataRowVersion.Original] is not string { Length: 0 });
+        if (row.RowState == DataRowState.Added)
+            return columns.Count(column => row[column] is not DBNull
+                && row[column] is not string { Length: 0 });
+        if (row.RowState != DataRowState.Modified)
+            return 0;
+
+        return columns.Count(column => !Equals(row[column, DataRowVersion.Original], row[column, DataRowVersion.Current]));
+    }
+
+    private string GetSaveBlockReason(DataRow row, HashSet<string> sendableTaskNumbers, HashSet<string> cleanSavedTaskNumbers)
+    {
+        var missing = new List<string>();
+        if (!TryParseNumber(Str(row, "number"), out _, out _, out _)) missing.Add("номер");
+        if (IsNull(row, "name")) missing.Add("назва");
+        if (IsNull(row, "plan_start")) missing.Add("дата початку");
+        if (IsNull(row, "plan_end")) missing.Add("дата завершення");
+        if (row["plan_start"] is DateTime start && row["plan_end"] is DateTime end && end < start)
+            missing.Add("дата завершення раніше дати початку");
+        if (IsSubtask(row) && (IsNull(row, "login") || !_roleByLogin.ContainsKey(Str(row, "login"))))
+            missing.Add("виконавець");
+        if (missing.Count > 0) return "не заповнено або некоректно: " + string.Join(", ", missing);
+
+        if (IsSubtask(row))
+        {
+            string parent = Str(row, "number").Split('.')[0];
+            if (!sendableTaskNumbers.Contains(parent) && !cleanSavedTaskNumbers.Contains(parent))
+                return "батьківська задача відсутня, не заповнена або не збережена";
+        }
+        return "перевірте обов'язкові значення";
+    }
+
     private bool IsComplete(DataRow row)
     {
         if (!TryParseNumber(Str(row, "number"), out _, out _, out _)) return false;
@@ -762,8 +816,10 @@ public sealed class ProjectTableController
     private void UpdateDirty()
     {
         bool dirty = HasChanges;
-        if (dirty == _lastDirty) return;
+        int changeCount = UnsavedCellChangeCount;
+        if (dirty == _lastDirty && changeCount == _lastChangeCount) return;
         _lastDirty = dirty;
+        _lastChangeCount = changeCount;
         DirtyChanged?.Invoke(this, EventArgs.Empty);
     }
 

@@ -91,6 +91,8 @@ public partial class ProjectCreator : Form
         var conditions = new List<string>();
         if (login.Length > 0) conditions.Add($"[login] LIKE '%{EscapeLike(login)}%'");
         if (role.Length > 0) conditions.Add($"[role] LIKE '%{EscapeLike(role)}%'");
+        if (_employees.Columns.Contains("access_level")) conditions.Add("[access_level] < 4");
+        else if (_employees.Columns.Contains("access_role")) conditions.Add("[access_role] <> 'ALL'");
         if (_responsibleId is int rid) conditions.Add($"[employee_id] <> {rid}");
 
         string tail = conditions.Count == 0 ? string.Empty : " AND " + string.Join(" AND ", conditions);
@@ -101,6 +103,12 @@ public partial class ProjectCreator : Form
     // службові символи like переходять у []
     private static string EscapeLike(string str) =>
         Regex.Replace(str.Replace("'", "''"), @"[\[\]%*]", "[$0]");
+
+    private static bool IsAdministrator(DataRow row) =>
+        row.Table.Columns.Contains("access_level")
+            ? Convert.ToInt32(row["access_level"]) >= 4
+            : row.Table.Columns.Contains("access_role")
+                && string.Equals(row["access_role"] as string, "ALL", StringComparison.OrdinalIgnoreCase);
 
     //одна таблица на обидва списки, а колонка chosen вирішує у який список строка попадає
     private void Move(DataGridView source, bool toChosen)
@@ -135,20 +143,27 @@ public partial class ProjectCreator : Form
 
             if (DbSession.AccessLevel >= 4)
             {
-                //відповідальним може бути тільки той, який може управляти проєктами, тобто CRUD та ALL
+                //Відповідальним може бути лише користувач із рівнем CRUD; адміністратори ALL не є учасниками проєкту.
                 var responsibles = new DataView(_employees);
                 if (_employees.Columns.Contains("access_level"))
                 {
-                    responsibles.RowFilter = "[access_level] >= 3";
+                    responsibles.RowFilter = "[access_level] = 3";
                 }
-                else
+                else if (_employees.Columns.Contains("access_role"))
                 {
-                    string currentLogin = (DbSession.Employee?.Login ?? string.Empty).Replace("'", "''");
-                    responsibles.RowFilter = $"[login] = '{currentLogin}'";
+                    responsibles.RowFilter = "[access_role] = 'CRUD'";
                     Notify.Show(this, new AppMessage(
                         "CFG-001",
                         Severity.Warning,
-                        "Процедура сервера usp_GetEmployees не повертає рівень доступу. До її оновлення можна обрати відповідальним лише поточного користувача."));
+                        "Процедура сервера usp_GetEmployees не повертає рівень доступу. Список відповідальних обмежено користувачами CRUD."));
+                }
+                else
+                {
+                    responsibles.RowFilter = "1 = 0";
+                    Notify.Show(this, new AppMessage(
+                        "CFG-001",
+                        Severity.Warning,
+                        "Процедура сервера usp_GetEmployees не повертає рівень доступу або роль. Неможливо безпечно визначити доступних відповідальних."));
                 }
                 ProjectCreatorProjectResponsibleInput.DataSource = responsibles;
                 ProjectCreatorProjectResponsibleInput.DisplayMember = "login";
@@ -224,7 +239,7 @@ public partial class ProjectCreator : Form
 
         bool limited = ProjectCreatorVariablesLimitTasksCheck.Checked;
         var memberIds = _employees.AsEnumerable()
-            .Where(read => read.Field<bool>("chosen"))
+            .Where(read => read.Field<bool>("chosen") && !IsAdministrator(read))
             .Select(read => Convert.ToInt32(read["employee_id"]))
             .Where(id => id != _responsibleId) //відповідальний автоматично стає учасником проєкту
             .ToList();
@@ -265,9 +280,10 @@ public partial class ProjectCreator : Form
         {
             Notify.ShowException(this, error);
             //50013 - ім'я зайнято, 50014 - відповідаючий не підходить й так далі
-            //після 50002 можна запропонувати додатковий вхід пізніше
+            //після 50002 можна запропонувати додатовий вхід пізніше
             return;
         }
+        DbSession.SetProject(CreatedProject);
         DialogResult = DialogResult.OK;
     }
     

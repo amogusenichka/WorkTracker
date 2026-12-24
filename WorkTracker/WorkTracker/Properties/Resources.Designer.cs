@@ -59,5 +59,15 @@ namespace WorkTracker.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap BtjHkS_symbol_clip_art_image_american_red_cross {
+            get {
+                object obj = ResourceManager.GetObject("BtjHkS-symbol-clip-art-image-american-red-cross", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }

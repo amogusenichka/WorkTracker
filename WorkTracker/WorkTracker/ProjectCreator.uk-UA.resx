@@ -228,6 +228,9 @@
   <data name="ProjectCreatorVariablesDynamicDatesCheck.Text" xml:space="preserve">
     <value>Динамічні дати?</value>
   </data>
+  <data name="ProjectCreatorCreateButton.Location" type="System.Drawing.Point, System.Drawing">
+    <value>401, 92</value>
+  </data>
   <data name="ProjectCreatorCreateButton.Size" type="System.Drawing.Size, System.Drawing">
     <value>67, 24</value>
   </data>

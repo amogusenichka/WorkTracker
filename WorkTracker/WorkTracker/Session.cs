@@ -254,6 +254,44 @@ public static partial class DbApi
         return ReadProject(readResult);
     }
 
+    public static Task<DataTable> GetProjectMembersAsync(int projectId, CancellationToken cToken = default) => 
+        QueryTableAsync("dbo.usp_GetProjectMembers", projectId, null, null, cToken);
+
+
+    public static Task<DataTable> GetWorkItemsAsync(int projectId, CancellationToken cToken = default) =>
+        QueryTableAsync("dbo.usp_GetWorkItems", projectId, null, null, cToken);
+
+    public static Task<DataTable> SaveWorkItemsAsync(int projectId, DataTable items, IReadOnlyCollection<int> deletedIds, CancellationToken cToken = default) =>
+        QueryTableAsync("dbo.usp_SaveWorkItems", projectId, items, deletedIds, cToken);
+    
+    private static async Task<DataTable> QueryTableAsync(string procedure, int projectId, DataTable? items, IReadOnlyCollection<int> deletedIds, CancellationToken cToken)
+    {
+        await using var connect = await OpenAsync(cToken);
+        await using var cmd = new SqlCommand(procedure, connect) { CommandType = CommandType.StoredProcedure };
+        cmd.Parameters.Add("@token", SqlDbType.VarBinary, 32).Value = RequireToken();
+        cmd.Parameters.Add("@project_id", SqlDbType.Int).Value = projectId; 
+
+        if (items is not null)
+        {
+            var itemsParam = cmd.Parameters.Add("@items", SqlDbType.Structured);
+            itemsParam.TypeName = "dbo.WorkItemSave";
+            itemsParam.Value = items;
+
+            var ids = new DataTable();
+            ids.Columns.Add("id", typeof(int));
+            foreach (var id in (deletedIds ?? Array.Empty<int>()).Distinct()) 
+                ids.Rows.Add(id);
+            var deletedParam = cmd.Parameters.Add("@deleted", SqlDbType.Structured);
+            deletedParam.TypeName = "dbo.IdList";
+            deletedParam.Value = ids;
+        }
+
+        await using var reader = await cmd.ExecuteReaderAsync(cToken);
+        var table = new DataTable();
+        table.Load(reader);
+        return table;
+    }
+    
     //налаштування після змін серверу, зберігається тільки адреса - усе інше не зберігається.
 
     public sealed class AppSettings

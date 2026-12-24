@@ -38,6 +38,7 @@
             ProjectCreatorStructureLinearCheck = new CheckBox();
             ProjectCreatorStructureSecureCheck = new CheckBox();
             ProjectCreatorEmployeeInfo = new GroupBox();
+            ProjectCreatorEmployeeInput = new ComboBox();
             ProjectCreatorEmployeesChosenList = new DataGridView();
             ProjectCreatorEmployeesList = new DataGridView();
             ProjectCreatorEmployeesRemoveButton = new Button();
@@ -55,7 +56,6 @@
             ProjectCreatorVariablesDateTimeStart = new DateTimePicker();
             ProjectCreatorVariablesSeparator = new Label();
             ProjectCreatorVariablesDatePointer = new Label();
-            ProjectCreatorEmployeeInput = new ComboBox();
             ProjectCreatorBaseInfo.SuspendLayout();
             ProjectCreatorStructureInfo.SuspendLayout();
             ProjectCreatorEmployeeInfo.SuspendLayout();
@@ -128,6 +128,14 @@
             ProjectCreatorEmployeeInfo.Controls.Add(ProjectCreatorEmployeesSearchPointer);
             ProjectCreatorEmployeeInfo.Name = "ProjectCreatorEmployeeInfo";
             ProjectCreatorEmployeeInfo.TabStop = false;
+            // 
+            // ProjectCreatorEmployeeInput
+            // 
+            resources.ApplyResources(ProjectCreatorEmployeeInput, "ProjectCreatorEmployeeInput");
+            ProjectCreatorEmployeeInput.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+            ProjectCreatorEmployeeInput.AutoCompleteSource = AutoCompleteSource.ListItems;
+            ProjectCreatorEmployeeInput.FormattingEnabled = true;
+            ProjectCreatorEmployeeInput.Name = "ProjectCreatorEmployeeInput";
             // 
             // ProjectCreatorEmployeesChosenList
             // 
@@ -239,14 +247,6 @@
             // 
             resources.ApplyResources(ProjectCreatorVariablesDatePointer, "ProjectCreatorVariablesDatePointer");
             ProjectCreatorVariablesDatePointer.Name = "ProjectCreatorVariablesDatePointer";
-            // 
-            // ProjectCreatorEmployeeInput
-            // 
-            resources.ApplyResources(ProjectCreatorEmployeeInput, "ProjectCreatorEmployeeInput");
-            ProjectCreatorEmployeeInput.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
-            ProjectCreatorEmployeeInput.AutoCompleteSource = AutoCompleteSource.ListItems;
-            ProjectCreatorEmployeeInput.FormattingEnabled = true;
-            ProjectCreatorEmployeeInput.Name = "ProjectCreatorEmployeeInput";
             // 
             // ProjectCreator
             // 

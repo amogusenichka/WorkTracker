@@ -172,6 +172,19 @@ public static class Messages
     public static AppMessage ResponsibleNotSelected => new("ERR-402", Severity.Warning, "Оберіть відповідального за проєкт зі списку.");
     public static AppMessage ProjectDatesInvalid => new("ERR-403", Severity.Warning, "Дата завершення не може бути раніше дати початку.");
 
+    //обробка повідомлень до таблиці проєкту
+    public static AppMessage InvalidNumber => new("ERR-413", Severity.Warning, "Номер має вигляд 1 (задача) або 1.1 (підзадача).");
+    public static AppMessage DuplicateNumber => new("ERR-410", Severity.Warning, "Такий номер уже використовується");
+    public static AppMessage ParentMissing => new("ERR-412", Severity.Warning, "Спочатку створыть задачу-батька з таким номером.");
+    public static AppMessage TypeChange => new("ERR-411", Severity.Warning, "Не можна перетворити задачу на підзадачу або навпаки");
+    public static AppMessage TaskLimit => new("ERR-406", Severity.Warning, "Досягнуто ліміт задач проєкту");
+    public static AppMessage SubtaskLimit => new("ERR-407", Severity.Warning, "Досягнуто ліміт підзадач для цієї задачі");
+    public static AppMessage InvalidDate => new("ERR-414", Severity.Warning, "Невірна дата. Формат: ДД.ММ.РРРР");
+    public static AppMessage DatesOrder => new("ERR-415", Severity.Warning, "Дата завершненя раніше дати початку.");
+    public static AppMessage DuplicateEmployeeForSubtask => new("ERR-416", Severity.Warning, "Працівник уже призначений на підзадачу з такою самою назвою та плановими датами.");
+    public static AppMessage DatesOutOfRange => new("ERR-408", Severity.Warning, "Дати виходять за межі задачі або проєкту, або кінець раніше початку.");
+    public static AppMessage ProjectSecure => new("ERR-207", Severity.Warning, "Цей проєкт захищений від змін. Зверніться до адміністратора.");
+
     //серверні помилки throw 5000x з процедур, текст з'являється по номеру, а не з серверного повідомлення
     public static AppMessage FromSql(SqlException ex)
     {

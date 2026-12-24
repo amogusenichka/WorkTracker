@@ -28,12 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainMenu));
             MainMenuPanel = new TableLayoutPanel();
             State3 = new Panel();
             StateHint = new Label();
             State2 = new Panel();
-            AutoSaveTimer = new Label();
+            AutoSaveTimerString = new Label();
+            StateHintWarning = new PictureBox();
             AutoSavePointer = new Label();
             TasksMenuPanel = new GroupBox();
             TaskCountAmountTotal = new Label();
@@ -89,7 +91,7 @@
             CreateTool = new ToolStripDropDownButton();
             CreateProjectCreateOption = new ToolStripMenuItem();
             CreateToolSeparartor = new ToolStripSeparator();
-            CreateTaskCreateOption = new ToolStripMenuItem();
+            EditTaskCreateOption = new ToolStripButton();
             EditProjectTool = new ToolStripButton();
             AboutAppTool = new ToolStripButton();
             Header1 = new GroupBox();
@@ -102,6 +104,17 @@
             DateTimeFilterBox = new DateTimePicker();
             TaskDateTimeFilterPointer = new Label();
             ProjectTable = new DataGridView();
+            TaskNumber = new DataGridViewTextBoxColumn();
+            TaskName = new DataGridViewTextBoxColumn();
+            TaskEmployee = new DataGridViewComboBoxColumn();
+            TaskRole = new DataGridViewTextBoxColumn();
+            TaskPlanStart = new DataGridViewTextBoxColumn();
+            TaskPlanEnd = new DataGridViewTextBoxColumn();
+            TaskFactStart = new DataGridViewTextBoxColumn();
+            TaskFactEnd = new DataGridViewTextBoxColumn();
+            TaskStatus = new DataGridViewComboBoxColumn();
+            TaskPercentage = new DataGridViewTextBoxColumn();
+            TaskCheck = new DataGridViewCheckBoxColumn();
             DeviationMenuPanel = new GroupBox();
             LateFinishViewPointer = new GroupBox();
             LateFinishValue = new Label();
@@ -114,20 +127,12 @@
             State1 = new Panel();
             UnsavedChangesCount = new Label();
             UnsavedChangesPointer = new Label();
-            TaskNumber = new DataGridViewTextBoxColumn();
-            TaskName = new DataGridViewTextBoxColumn();
-            TaskEmployee = new DataGridViewComboBoxColumn();
-            TaskRole = new DataGridViewComboBoxColumn();
-            TaskPlanStart = new DataGridViewTextBoxColumn();
-            TaskPlanEnd = new DataGridViewTextBoxColumn();
-            TaskFactStart = new DataGridViewTextBoxColumn();
-            TaskFactEnd = new DataGridViewTextBoxColumn();
-            TaskStatus = new DataGridViewComboBoxColumn();
-            TaskPercentage = new DataGridViewTextBoxColumn();
-            TaskCheck = new DataGridViewCheckBoxColumn();
+            AutoSaveTimer = new System.Windows.Forms.Timer(components);
+            StateHintWarningTimer = new System.Windows.Forms.Timer(components);
             MainMenuPanel.SuspendLayout();
             State3.SuspendLayout();
             State2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)StateHintWarning).BeginInit();
             TasksMenuPanel.SuspendLayout();
             HoursMenuPanel.SuspendLayout();
             Filter4.SuspendLayout();
@@ -185,14 +190,21 @@
             // 
             resources.ApplyResources(State2, "State2");
             MainMenuPanel.SetColumnSpan(State2, 2);
-            State2.Controls.Add(AutoSaveTimer);
+            State2.Controls.Add(AutoSaveTimerString);
+            State2.Controls.Add(StateHintWarning);
             State2.Controls.Add(AutoSavePointer);
             State2.Name = "State2";
             // 
-            // AutoSaveTimer
+            // AutoSaveTimerString
             // 
-            resources.ApplyResources(AutoSaveTimer, "AutoSaveTimer");
-            AutoSaveTimer.Name = "AutoSaveTimer";
+            resources.ApplyResources(AutoSaveTimerString, "AutoSaveTimerString");
+            AutoSaveTimerString.Name = "AutoSaveTimerString";
+            // 
+            // StateHintWarning
+            // 
+            resources.ApplyResources(StateHintWarning, "StateHintWarning");
+            StateHintWarning.Name = "StateHintWarning";
+            StateHintWarning.TabStop = false;
             // 
             // AutoSavePointer
             // 
@@ -511,7 +523,7 @@
             // 
             resources.ApplyResources(CreateTool, "CreateTool");
             CreateTool.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            CreateTool.DropDownItems.AddRange(new ToolStripItem[] { CreateProjectCreateOption, CreateToolSeparartor, CreateTaskCreateOption });
+            CreateTool.DropDownItems.AddRange(new ToolStripItem[] { CreateProjectCreateOption, CreateToolSeparartor, EditTaskCreateOption });
             CreateTool.Name = "CreateTool";
             // 
             // CreateProjectCreateOption
@@ -525,10 +537,11 @@
             resources.ApplyResources(CreateToolSeparartor, "CreateToolSeparartor");
             CreateToolSeparartor.Name = "CreateToolSeparartor";
             // 
-            // CreateTaskCreateOption
+            // EditTaskCreateOption
             // 
-            resources.ApplyResources(CreateTaskCreateOption, "CreateTaskCreateOption");
-            CreateTaskCreateOption.Name = "CreateTaskCreateOption";
+            resources.ApplyResources(EditTaskCreateOption, "EditTaskCreateOption");
+            EditTaskCreateOption.CheckOnClick = true;
+            EditTaskCreateOption.Name = "EditTaskCreateOption";
             // 
             // EditProjectTool
             // 
@@ -609,6 +622,69 @@
             MainMenuPanel.SetColumnSpan(ProjectTable, 6);
             ProjectTable.Name = "ProjectTable";
             ProjectTable.RowHeadersVisible = false;
+            // 
+            // TaskNumber
+            // 
+            TaskNumber.AutoSizeMode = DataGridViewAutoSizeColumnMode.ColumnHeader;
+            resources.ApplyResources(TaskNumber, "TaskNumber");
+            TaskNumber.Name = "TaskNumber";
+            // 
+            // TaskName
+            // 
+            resources.ApplyResources(TaskName, "TaskName");
+            TaskName.Name = "TaskName";
+            // 
+            // TaskEmployee
+            // 
+            resources.ApplyResources(TaskEmployee, "TaskEmployee");
+            TaskEmployee.Name = "TaskEmployee";
+            TaskEmployee.Resizable = DataGridViewTriState.True;
+            TaskEmployee.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
+            // TaskRole
+            // 
+            resources.ApplyResources(TaskRole, "TaskRole");
+            TaskRole.Name = "TaskRole";
+            TaskRole.Resizable = DataGridViewTriState.True;
+            // 
+            // TaskPlanStart
+            // 
+            resources.ApplyResources(TaskPlanStart, "TaskPlanStart");
+            TaskPlanStart.Name = "TaskPlanStart";
+            // 
+            // TaskPlanEnd
+            // 
+            resources.ApplyResources(TaskPlanEnd, "TaskPlanEnd");
+            TaskPlanEnd.Name = "TaskPlanEnd";
+            // 
+            // TaskFactStart
+            // 
+            resources.ApplyResources(TaskFactStart, "TaskFactStart");
+            TaskFactStart.Name = "TaskFactStart";
+            // 
+            // TaskFactEnd
+            // 
+            resources.ApplyResources(TaskFactEnd, "TaskFactEnd");
+            TaskFactEnd.Name = "TaskFactEnd";
+            // 
+            // TaskStatus
+            // 
+            resources.ApplyResources(TaskStatus, "TaskStatus");
+            TaskStatus.Items.AddRange(new object[] { "Завершено", "У процесі", "Очікує" });
+            TaskStatus.Name = "TaskStatus";
+            TaskStatus.Resizable = DataGridViewTriState.True;
+            TaskStatus.SortMode = DataGridViewColumnSortMode.Automatic;
+            // 
+            // TaskPercentage
+            // 
+            TaskPercentage.AutoSizeMode = DataGridViewAutoSizeColumnMode.ColumnHeader;
+            resources.ApplyResources(TaskPercentage, "TaskPercentage");
+            TaskPercentage.Name = "TaskPercentage";
+            // 
+            // TaskCheck
+            // 
+            resources.ApplyResources(TaskCheck, "TaskCheck");
+            TaskCheck.Name = "TaskCheck";
             // 
             // DeviationMenuPanel
             // 
@@ -695,69 +771,15 @@
             resources.ApplyResources(UnsavedChangesPointer, "UnsavedChangesPointer");
             UnsavedChangesPointer.Name = "UnsavedChangesPointer";
             // 
-            // TaskNumber
+            // AutoSaveTimer
             // 
-            TaskNumber.AutoSizeMode = DataGridViewAutoSizeColumnMode.ColumnHeader;
-            resources.ApplyResources(TaskNumber, "TaskNumber");
-            TaskNumber.Name = "TaskNumber";
+            AutoSaveTimer.Enabled = true;
+            AutoSaveTimer.Interval = 1000;
             // 
-            // TaskName
+            // StateHintWarningTimer
             // 
-            resources.ApplyResources(TaskName, "TaskName");
-            TaskName.Name = "TaskName";
-            // 
-            // TaskEmployee
-            // 
-            resources.ApplyResources(TaskEmployee, "TaskEmployee");
-            TaskEmployee.Name = "TaskEmployee";
-            TaskEmployee.Resizable = DataGridViewTriState.True;
-            TaskEmployee.SortMode = DataGridViewColumnSortMode.Automatic;
-            // 
-            // TaskRole
-            // 
-            resources.ApplyResources(TaskRole, "TaskRole");
-            TaskRole.Name = "TaskRole";
-            TaskRole.Resizable = DataGridViewTriState.True;
-            TaskRole.SortMode = DataGridViewColumnSortMode.Automatic;
-            // 
-            // TaskPlanStart
-            // 
-            resources.ApplyResources(TaskPlanStart, "TaskPlanStart");
-            TaskPlanStart.Name = "TaskPlanStart";
-            // 
-            // TaskPlanEnd
-            // 
-            resources.ApplyResources(TaskPlanEnd, "TaskPlanEnd");
-            TaskPlanEnd.Name = "TaskPlanEnd";
-            // 
-            // TaskFactStart
-            // 
-            resources.ApplyResources(TaskFactStart, "TaskFactStart");
-            TaskFactStart.Name = "TaskFactStart";
-            // 
-            // TaskFactEnd
-            // 
-            resources.ApplyResources(TaskFactEnd, "TaskFactEnd");
-            TaskFactEnd.Name = "TaskFactEnd";
-            // 
-            // TaskStatus
-            // 
-            resources.ApplyResources(TaskStatus, "TaskStatus");
-            TaskStatus.Items.AddRange(new object[] { "Завершено", "У процесі", "Очікує" });
-            TaskStatus.Name = "TaskStatus";
-            TaskStatus.Resizable = DataGridViewTriState.True;
-            TaskStatus.SortMode = DataGridViewColumnSortMode.Automatic;
-            // 
-            // TaskPercentage
-            // 
-            TaskPercentage.AutoSizeMode = DataGridViewAutoSizeColumnMode.ColumnHeader;
-            resources.ApplyResources(TaskPercentage, "TaskPercentage");
-            TaskPercentage.Name = "TaskPercentage";
-            // 
-            // TaskCheck
-            // 
-            resources.ApplyResources(TaskCheck, "TaskCheck");
-            TaskCheck.Name = "TaskCheck";
+            StateHintWarningTimer.Interval = 400;
+            StateHintWarningTimer.Tick += StateHintWarningTimer_Tick;
             // 
             // MainMenu
             // 
@@ -768,9 +790,9 @@
             MainMenuPanel.ResumeLayout(false);
             MainMenuPanel.PerformLayout();
             State3.ResumeLayout(false);
-            State3.PerformLayout();
             State2.ResumeLayout(false);
             State2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)StateHintWarning).EndInit();
             TasksMenuPanel.ResumeLayout(false);
             TasksMenuPanel.PerformLayout();
             HoursMenuPanel.ResumeLayout(false);
@@ -824,7 +846,7 @@
         private ToolStripMenuItem SaveChangesSaveOption;
         private ToolStripDropDownButton CreateTool;
         private ToolStripMenuItem CreateProjectCreateOption;
-        private ToolStripMenuItem CreateTaskCreateOption;
+        private ToolStripButton EditTaskCreateOption;
         private ToolStripDropDownButton ViewTool;
         private ToolStripMenuItem LoginViewOption;
         private ToolStripMenuItem RealDateViewOption;
@@ -867,7 +889,6 @@
         private Label UnsavedChangesPointer;
         private Label UnsavedChangesCount;
         private Panel State3;
-        private Label AutoSaveTimer;
         private Label StateHint;
         private Label AutoSavePointer;
         private GroupBox LateFinishViewPointer;
@@ -896,10 +917,11 @@
         private Label TaskCountAmountDone;
         private Label TaskCountAmountTotal;
         private ToolStripSeparator CreateToolSeparartor;
+        private System.Windows.Forms.Timer AutoSaveTimer;
         private DataGridViewTextBoxColumn TaskNumber;
         private DataGridViewTextBoxColumn TaskName;
         private DataGridViewComboBoxColumn TaskEmployee;
-        private DataGridViewComboBoxColumn TaskRole;
+        private DataGridViewTextBoxColumn TaskRole;
         private DataGridViewTextBoxColumn TaskPlanStart;
         private DataGridViewTextBoxColumn TaskPlanEnd;
         private DataGridViewTextBoxColumn TaskFactStart;
@@ -907,5 +929,8 @@
         private DataGridViewComboBoxColumn TaskStatus;
         private DataGridViewTextBoxColumn TaskPercentage;
         private DataGridViewCheckBoxColumn TaskCheck;
+        private Label AutoSaveTimerString;
+        private PictureBox StateHintWarning;
+        private System.Windows.Forms.Timer StateHintWarningTimer;
     }
 }
